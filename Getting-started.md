@@ -23,3 +23,37 @@ The ansible [apt module](http://docs.ansible.com/ansible/apt_module.html) lets y
 
 This is how most software is installed.
 
+## Examples
+
+### Install a deb package from a URL.
+
+Sometimes a package is not available in the standard Ubuntu repositories and there is no PPA either. 
+
+```
+- name: install Git Kraken
+  sudo: true
+  apt: deb=https://release.gitkraken.com/linux/gitkraken-amd64.deb state=installed
+```
+
+### Install a binary directly from a URL
+
+Often there is no deb package and a single binary is download from a URL.
+
+```
+- name: Install selecta
+  sudo: false
+  get_url: url=https://raw.githubusercontent.com/garybernhardt/selecta/master/selecta dest=/home/{{user}}/bin/selecta mode=u+x
+```
+
+(note `~/bin` is in the $PATH)
+
+### Install multiple packages
+
+```
+- name: Install latest chromium package with codecs
+  apt: pkg="{{ item }}" state=present force=yes
+  with_items:
+    - chromium-browser
+    - chromium-browser-l10n
+    - chromium-codecs-ffmpeg-extra
+```

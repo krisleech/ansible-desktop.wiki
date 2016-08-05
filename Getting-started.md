@@ -1,0 +1,1 @@
+Before you do anything the best thing to do is fork this repository.

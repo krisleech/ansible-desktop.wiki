@@ -95,3 +95,20 @@ If you change any configuration files don't forget to copy those changes back to
   sudo: false
   command: "gsettings set org.compiz.unityshell:/org/compiz/profiles/unity/plugins/unityshell/ launcher-minimize-window true"
 ```
+
+### Conditionals
+
+Most of ansible modules will be a no-op if the action has already been performed, for example the apt module will only install an application if it is not already in the desired state, e.g. `state=installed`. 
+
+There are times when you want to run a command only after another action was performed. Any action can register itself under a name, other actions can then use `when` to determine if the action was run.
+
+```
+- name: Install NeoVIM
+  apt: name=...
+  register: neovim_configuration_installed
+
+- name: Install NeoVIM plugins
+  sudo: false
+  command: nvim -c "PlugInstall | qa!"
+  when: neovim_configuration_installed.changed
+```

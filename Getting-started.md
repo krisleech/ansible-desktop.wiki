@@ -87,3 +87,11 @@ or
 ```
 
 If you change any configuration files don't forget to copy those changes back to this project and commit and push. I usually make changes to the real configuration files, say `~/.zshrc`, and once I'm happy I can `cp ~/.zshrc ~/dev/ansible-desktop/templates/zshrc`, commit and push.
+
+### Run a command
+
+```
+- name: Launcher minimise on click
+  sudo: false
+  command: "gsettings set org.compiz.unityshell:/org/compiz/profiles/unity/plugins/unityshell/ launcher-minimize-window true"
+```

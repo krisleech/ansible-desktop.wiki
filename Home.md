@@ -7,3 +7,4 @@ Read the [[Getting started]] guide for a quick introduction to how the project i
 Below is information about specific customisations I have made to default key bindings etc.
 
 * [[i3]] Window Manager
+* [[zsh]] Shell

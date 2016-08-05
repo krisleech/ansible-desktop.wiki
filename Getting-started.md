@@ -112,3 +112,5 @@ There are times when you want to run a command only after another action was per
   command: nvim -c "PlugInstall | qa!"
   when: neovim_configuration_installed.changed
 ```
+
+For a more complicated example where we download, untar and compile see the [ruby-install.yml](https://github.com/krisleech/ansible-desktop/blob/master/tasks/ruby-install.yml) task.

@@ -57,3 +57,33 @@ Often there is no deb package and a single binary is download from a URL.
     - chromium-browser-l10n
     - chromium-codecs-ffmpeg-extra
 ```
+
+### Install package from a third party PPA
+
+```
+---
+- name: Add Yubikey PPA
+  apt_repository: repo=ppa:yubico/stable
+  sudo: true
+
+- name: Install Yubikey
+  apt: name=yunikey-neo-manager
+```
+
+or
+
+```
+- name: Add skype-wrapper repository
+  apt_repository: repo="deb http://archive.canonical.com/ xenial partner"
+  sudo: true
+```
+
+### Copy a configuration file
+
+```
+- name: Copy .tmux.conf
+  sudo: false
+  template: src=templates/tmux.conf dest=~/.tmux.conf
+```
+
+If you change any configuration files don't forget to copy those changes back to this project and commit and push. I usually make changes to the real configuration files, say `~/.zshrc`, and once I'm happy I can `cp ~/.zshrc ~/dev/ansible-desktop/templates/zshrc`, commit and push.

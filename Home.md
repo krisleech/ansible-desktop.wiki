@@ -8,3 +8,7 @@ Below is information about specific customisations I have made to default key bi
 
 * [[i3]] Window Manager
 * [[zsh]] Shell
+
+## VirtualBox
+
+Getting Virtualbox to work took some extra steps, firstly Virtualbox requires kernel modules to be installed, which due to secure boot in ubuntu 16.04 required the modules to be manually signed first. Secondly I had to enable "Intel Virtualization Technology" within the BIOS.

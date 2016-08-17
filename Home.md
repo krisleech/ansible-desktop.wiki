@@ -14,12 +14,21 @@ Below is information about specific customisations I have made to default key bi
 ## Format, partition and mount second hardrive
 
 Ubuntu is installed on an M.2 drive. The second SATA hardrive was unformatted.
-"Disks" (gnome-disks) kept crashing, so I used gparted to partition the HD.
-To find its UUID and mountpoint I used `sudo blkid`.
-I then manually mounted it as a test with `sudo mount /dev/sda /mnt`.
-Then `chown -R kris:kris /mnt` so I could read/write files without being root.
-This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot.
+"Disks" (gnome-disks) kept crashing, so I used gparted to partition the HD as `ext4`.
 
+* To find its UUID and mountpoint I used `sudo blkid`.
+* I then manually mounted it as a test with `sudo mount /dev/sda /mnt`.
+* Then `chown -R kris:kris /mnt` so I could read/write files without being root.
+* This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot.
+
+I also moved some directories from home to the second drive and symlinked them back.
+
+```
+mv VirtualBox \ VMS /mnt
+mv Downloads /mnt
+ln -s /mnt/VirtualBox\ VMs ~/VirtualBox\ VMs
+ln -s /mnt/Downloads ~/Downloads
+```
 ```
 UUID=XXXX-XXXX-XXXX-XXXX /mnt            ext4    defaults              0       0
 ```

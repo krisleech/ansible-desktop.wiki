@@ -37,3 +37,5 @@ ln -s /mnt/Downloads ~/Downloads
 ## VirtualBox
 
 Getting Virtualbox to work took some extra steps, firstly Virtualbox requires kernel modules to be installed, which due to secure boot in ubuntu 16.04 required the modules to be manually signed first. Secondly I had to enable "Intel Virtualization Technology" within the BIOS.
+
+I downloaded some [Microsoft Virtual Machines](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/) to test Internet Explorer.

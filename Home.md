@@ -9,6 +9,21 @@ Below is information about specific customisations I have made to default key bi
 * [[i3]] Window Manager
 * [[zsh]] Shell
 
+## Things I had to do manually
+
+## Format, partition and mount second hardrive
+
+Ubuntu is installed on an M.2 drive. The second SATA hardrive was unformatted.
+"Disks" (gnome-disks) kept crashing, so I used gparted to partition the HD.
+To find its UUID and mountpoint I used `sudo blkid`.
+I then manually mounted it as a test with `sudo mount /dev/sda /mnt`.
+Then `chown -R kris:kris /mnt` so I could read/write files without being root.
+This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot.
+
+```
+UUID=XXXX-XXXX-XXXX-XXXX /mnt            ext4    defaults              0       0
+```
+
 ## VirtualBox
 
 Getting Virtualbox to work took some extra steps, firstly Virtualbox requires kernel modules to be installed, which due to secure boot in ubuntu 16.04 required the modules to be manually signed first. Secondly I had to enable "Intel Virtualization Technology" within the BIOS.

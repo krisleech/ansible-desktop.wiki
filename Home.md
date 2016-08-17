@@ -21,6 +21,10 @@ Ubuntu is installed on an M.2 drive. The second SATA hardrive was unformatted.
 * Then `chown -R kris:kris /mnt` so I could read/write files without being root.
 * This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot.
 
+```
+UUID=XXXX-XXXX-XXXX-XXXX /mnt            ext4    defaults              0       0
+```
+
 I also moved some directories from home to the second drive and symlinked them back.
 
 ```
@@ -28,9 +32,6 @@ mv VirtualBox \ VMS /mnt
 mv Downloads /mnt
 ln -s /mnt/VirtualBox\ VMs ~/VirtualBox\ VMs
 ln -s /mnt/Downloads ~/Downloads
-```
-```
-UUID=XXXX-XXXX-XXXX-XXXX /mnt            ext4    defaults              0       0
 ```
 
 ## VirtualBox

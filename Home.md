@@ -35,6 +35,20 @@ ln -s /data/VirtualBox\ VMs ~/VirtualBox\ VMs
 ln -s /data/Downloads ~/Downloads
 ```
 
+## Set the MySQL root password
+
+* sudo service mysql stop
+* sudo nvim /ect/mysql/mysql.conf.d/mysqld.cnf
+  * add skip-grant-tables
+* sudo service mysql start
+* mysql
+  * flush privileges;
+  * use mysql;
+  * update user set authentication_string=PASSWORD("") where User='root';
+  * update user set plugin="mysql_native_password"; # THIS LINE
+  * grant all privileges on *.* to root@localhost;
+  * flush privileges;
+
 ## VirtualBox
 
 Getting Virtualbox to work took some extra steps, firstly Virtualbox requires kernel modules to be installed, which due to secure boot in ubuntu 16.04 required the modules to be manually signed first. Secondly I had to enable "Intel Virtualization Technology" within the BIOS.

@@ -4,7 +4,7 @@ Read the [[Getting started]] guide for a quick introduction to how the project i
 
 ## About 
 
-Below is information about specific customisations I have made to default key bindings etc.
+Below is information about specific customisation's I have made to default key bindings etc.
 
 * [[i3]] Window Manager
 * [[zsh]] Shell
@@ -13,27 +13,40 @@ Below is information about specific customisations I have made to default key bi
 
 ## Format, partition and mount second hardrive
 
-Ubuntu is installed on an M.2 drive. The second SATA hardrive was unformatted.
-"Disks" (gnome-disks) kept crashing, so I used gparted to partition the HD as `ext4`.
+Ubuntu is installed on an 512MB M.2 drive. The second hardrive (Hybrid 1TB SATA) was unformatted.
+"Disks" (gnome-disks) kept crashing, so I used [gparted](http://gparted.org/) to partition the drive as `ext4`.
 
 * To find its UUID and mountpoint I used `sudo blkid`.
 * Create a directory to use as a mount point; `sudo mkdir /data`.
 * Manually mount, as a test, with `sudo mount /dev/sda1 /data`.
 * Then `chown -R kris:kris /data` so I could read/write files without being root.
-* This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot.
+* This worked so I added an entry to `/etc/fstab` so the disk was automatically mounted at boot:
 
 ```
 UUID=XXXX-XXXX-XXXX-XXXX /data            ext4    defaults              0       0
 ```
 
-I also moved some directories from home to the second drive and symlinked them back.
+I also moved some directories from home to the significantly larger second drive and symlinked them back.
 
 ```
-mv VirtualBox \ VMS /data
-mv Downloads /data
+mv ~/VirtualBox \ VMS /data
+mv ~/Downloads /data
+mv ~/Videos /data
 ln -s /data/VirtualBox\ VMs ~/VirtualBox\ VMs
 ln -s /data/Downloads ~/Downloads
+ln -s /data/Videos ~/Videos
 ```
+
+This way I can nuke my main drive and reinstall Ubuntu from fresh without having to worry about my important data.
+
+I also keep my Documents in Dropbox, so once Dropbox is sync'd:
+
+```
+rm -rf ~/Documents
+ln -s /data/Dropbox/Documents ~/Documents
+```
+
+All my passwords and sensitive data are encrypted using GPG.
 
 ## Set the MySQL root password
 

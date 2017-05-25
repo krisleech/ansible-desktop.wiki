@@ -35,7 +35,7 @@ mv ~/Videos /data
 ln -s /data/VirtualBox\ VMs ~/VirtualBox\ VMs
 ln -s /data/Downloads ~/Downloads
 ln -s /data/Videos ~/Videos
-ln -s /data/gnome-boxes /home/kris/.local/share/gnome-boxes
+ln -s /data/gnome-boxes ~/.local/share/gnome-boxes
 ```
 
 This way I can nuke my main drive and reinstall Ubuntu from fresh without having to worry about my important data.

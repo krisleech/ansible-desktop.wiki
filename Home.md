@@ -16,7 +16,7 @@ Below is information about specific customisation's I have made to default key b
 Ubuntu is installed on an 512MB M.2 drive. The second hardrive (Hybrid 1TB SATA) was unformatted.
 "Disks" (gnome-disks) kept crashing, so I used [gparted](http://gparted.org/) to partition the drive as `ext4`.
 
-* To find its UUID and mountpoint I used `sudo blkid`.
+* To find its UUID and mountpoint I used `sudo blkid`. You can also use the "Disks" application.
 * Create a directory to use as a mount point; `sudo mkdir /data`.
 * Manually mount, as a test, with `sudo mount /dev/sda1 /data`.
 * Then `chown -R kris:kris /data` so I could read/write files without being root.
@@ -26,42 +26,53 @@ Ubuntu is installed on an 512MB M.2 drive. The second hardrive (Hybrid 1TB SATA)
 UUID=XXXX-XXXX-XXXX-XXXX /data            ext4    defaults              0       0
 ```
 
-I also moved some directories from home to the significantly larger second drive and symlinked them back.
+I moved some directories from home to the significantly larger second drive and symlinked them back.
 
 ```
-mv ~/VirtualBox \ VMS /data
-mv ~/Downloads /data
-mv ~/Videos /data
 ln -s /data/VirtualBox\ VMs ~/VirtualBox\ VMs
 ln -s /data/Downloads ~/Downloads
+ln -s /data/Desktop ~/Desktop
 ln -s /data/Videos ~/Videos
+ln -s /data/Pictures ~/Pictures
+ln -s /data/Music ~/Music
+ln -s /data/Keys ~/Keys
 ln -s /data/gnome-boxes ~/.local/share/gnome-boxes
+ln -s /data/bin ~/bin
 ```
+
+Basically symlink every folder to the matching on on the second drive (mounted at `/data`).
 
 This way I can nuke my main drive and reinstall Ubuntu from fresh without having to worry about my important data.
 
-I also keep my Documents in Dropbox, so once Dropbox is sync'd:
+I also keep my Documents and passwords (encrypted using GPG, managed via `pass`) in Dropbox which is on the second drive:
 
 ```
-rm -rf ~/Documents
+ln -s /data/Dropbox ~/Dropbox
 ln -s /data/Dropbox/Documents ~/Documents
+ln -s /data/Dropbox/password-store ~/.password-store
 ```
 
-All my passwords and sensitive data are encrypted using GPG.
+Keys are not kept on Dropbox, but kept locally with a backup on a USB pen stored elsewhere.
+
+To restore a copy of Thunderbird email on the second disk:
+
+```
+mkdir ~/.thunderbird
+ln -s /data/thunderbird/rym3nnaz.default ~/.thunderbird/rym3nnaz.default 
+thunderbird --profilemanager
+```
+
+Create a new profile (delete the existing default profile if there is one), and choose the folder location `~/.thunderbird/rym3nnaz.default` (which is symlinked to the copy on the data drive).
+
+Restore Firefox settings:
+
+```
+ln -s /data/firefox ~/.mozilla/firefox
+```
 
 ## Set the MySQL root password
 
-* sudo service mysql stop
-* sudo nvim /ect/mysql/mysql.conf.d/mysqld.cnf
-  * add skip-grant-tables
-* sudo service mysql start
-* mysql
-  * flush privileges;
-  * use mysql;
-  * update user set authentication_string=PASSWORD("") where User='root';
-  * update user set plugin="mysql_native_password"; # THIS LINE
-  * grant all privileges on *.* to root@localhost;
-  * flush privileges;
+See Gist.
 
 ## VirtualBox
 

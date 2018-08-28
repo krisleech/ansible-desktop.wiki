@@ -1,6 +1,6 @@
 Before you do anything the best thing to do is clone a fork of this repository.
 
-Please note that running this project is destructive, it will overwrite configuration and install applications, potentially different versions than the ones you already have. Therefore it is recommended to run this against a fresh install of a Debian-based Linux. I am using Ubuntu 16.02. 
+Please note that running this project is destructive, it will overwrite configuration and install applications, potentially different versions than the ones you already have. Therefore it is recommended to run this against a fresh install of a Debian-based Linux. I am using Ubuntu Bionic.
 
 Once you have your own forked copy cloned the first place you want to take a look at is [setup.yml](https://github.com/krisleech/ansible-desktop/blob/master/setup.yml), this contains a list of ansible tasks. When you run ansible each of the included tasks is run.
 
